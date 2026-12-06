@@ -1,6 +1,19 @@
 # STATUS — TICKR Verified (Concordium × Encode Trusted Agents Hackathon)
 
-**Last updated:** 19 Nov 2026, ~19:30 WIB. **Build state: complete locally, NOT registered on testnet yet.**
+**Last updated:** 6 Dec 2026, ~17:45 WIB. **Build state: REGISTERED ON TESTNET.**
+
+## Live testnet results — 6 Dec 2026 (real transactions, test CCD only)
+
+Owner account: `3F7tyARhs37kghJf8zUYBLbuz5TcZXKdp68CbAm9qbt9ntgY8f` (user's Concordium Wallet Preview testnet account, Test IDP Personal, faucet 20,000 CCD).
+
+- **Register:** agent minted, token **1817**, badge `JyP9UMny1EqCxc3Lj65Ta`, status Active. Register tx `eab2f2a2f70901227e9d526053027711eaa0d187188d175aa0fb713b0ae03c83`. Note: 3 duplicate agents (tokens 1815, 1816, 1817) were minted by 3 submit attempts before the SDK-v12 fixes below; 1817 is canonical (newest).
+- **Bind (CIS-8):** EVM key `0x822bbE7174FC3E54cc278AD35dDE6532b2F8415B` bound; CIS-8 tx `f4c5f6eb97d05f8de1e5e439e31ef3a73447b47dcc68eebfd7f8f47cd69837c3`, external_reference tx `9d7782a37561dd646b0592021dab5d7c7840fc446c2a9b659b8233cf5c60b65c`.
+- **Log:** decision 1 logged as `tickr.log.000001` (B20 BUY, reason hash `0x5338c9e5…`); entry tx `e6ff53501b579273edf4f3bca8a6d849e12b117374ff3c7479d14c50c9d0ec33`, head tx `167e8290690b315b6cf8ae983619f046b7a0b612504c81d0c33ae62258013b44`.
+- **Pay:** decision-fee 0.1 CCD to `4j6RhVCWEG3GDQcwcgSQRxu7nmXSC4V834YrsVtudomCG6ueMH`, memo `tickr:decision-fee;seq:000001;badge:JyP9UMny1EqCxc3Lj65Ta`, tx `029c52735a2e55def96657b477d1e85c8021fb5e5f227cdee417e849824794c1`.
+- **Card:** agent-card.json rebuilt with badge 1817, SHA-256 `545766a6a64303e47768181aebea8952297609bc7567f1e8bef99bd85525020a`; pin via `register.js --mode testnet --pin-only --token-id 1817` after the rebuilt card is live on Pages.
+- **SDK-v12 fixes found live (6 Dec):** `getNextAccountNonce()` returns `{ nonce, allFinal }`, not a bare nonce — `src/concordium.js` now uses `.nonce` (both submit paths). `waitForTransactionFinalization()` returns `{ blockHash, summary: { type: "accountTransaction", events } }`, not `{ type: "success" }` — register now checks for an `Updated` event and no `Rejected` event, with a BigInt-safe error stringify. Tests still 83/83 after both fixes.
+
+**Last updated (previous):** 19 Nov 2026, ~19:30 WIB. **Build state: complete locally, NOT registered on testnet yet.**
 
 ## One-line status
 
