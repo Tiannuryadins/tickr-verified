@@ -28,10 +28,10 @@
 
 <section id="badge">
   <h2>1 · Badge verification (live testnet)</h2>
-  <p>Resolve any Verified by Concordium badge against the real testnet registry. The default is a known-good live badge (token 1211, another builder's demo agent) — try it, then try token 0's badge <code>JyP9TtQC3HCNrTYR3sc2T</code>, whose card is gone: the verifier must honestly report it invalid.</p>
+  <p>Resolve any Verified by Concordium badge against the real testnet registry. The default is TICKR's own live badge (token 1817, registered 6 Dec 2026) — try it, then try token 0's badge <code>JyP9TtQC3HCNrTYR3sc2T</code>, whose card is gone: the verifier must honestly report it invalid.</p>
   <form id="badge-form">
     <label for="badge-input">Badge (short form)</label>
-    <input id="badge-input" type="text" value="JyP9XR6EkrzHnx9g177u9" spellcheck="false" autocomplete="off">
+    <input id="badge-input" type="text" value="JyP9UMny1EqCxc3Lj65Ta" spellcheck="false" autocomplete="off">
     <button type="submit">Verify on live testnet</button>
   </form>
   <div id="badge-result" class="result" aria-live="polite"></div>
@@ -53,7 +53,7 @@
 
 <section id="card">
   <h2>3 · Agent Card</h2>
-  <p>The ERC-8004 / A2A Agent Card. Its exact served bytes are hashed (SHA-256) and pinned on-chain as the agent's <code>metadata_hash</code>. This copy is pre-registration, so the badge extension carries <code>"tokenAddress": null</code> — never a fake badge. After registration the card is rebuilt with the real badge and re-pinned.</p>
+  <p>The ERC-8004 / A2A Agent Card. Its exact served bytes are hashed (SHA-256) and pinned on-chain as the agent's <code>metadata_hash</code>. This copy is the registered card (token 1817, badge <code>JyP9UMny1EqCxc3Lj65Ta</code>), rebuilt after registration and re-pinned on-chain.</p>
   <div id="card-hash" class="result" aria-live="polite"></div>
   <pre id="card-json"><code>Loading agent-card.json… (serve this folder with a static server, e.g. python3 -m http.server)</code></pre>
 </section>
