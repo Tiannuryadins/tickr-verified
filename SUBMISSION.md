@@ -1,6 +1,6 @@
 # SUBMISSION DRAFT — TICKR Verified
 
-For the Concordium × Encode Club Trusted Agents Hackathon. Final deadline: **Wed 9 Dec 2026 23:59 UTC**. Submit from the project page on the Encode platform. Items marked **[PENDING]** need the unblock step (STATUS.md) or the user; nothing here claims a result that doesn't exist yet.
+For the Concordium × Encode Club Trusted Agents Hackathon. Final deadline: **Wed 9 Dec 2026 23:59 UTC**. Submit from the project page on the Encode platform. Testnet registration is LIVE (6 Dec 2026); only the demo video and the Encode submit remain.
 
 ## Project description
 
@@ -34,11 +34,11 @@ TICKR Verified closes that gap with Concordium:
 
 ## Repository
 
-**[PENDING — publish after the unblock step]**
+**Live:** `https://github.com/Tiannuryadins/tickr-verified` (public, MIT). The repo is self-contained: vendored TICKR agent, chain layer, Agent Card, demo page, 83 tests.
 
-Planned: `https://github.com/Tiannuryadins/tickr-verified` (public, MIT). The repo is self-contained: vendored TICKR agent, chain layer, Agent Card, demo page, 83 tests.
+Demo page (GitHub Pages): `https://tiannuryadins.github.io/tickr-verified/`
 
-Demo page (GitHub Pages, planned): `https://tiannuryadins.github.io/tickr-verified/`
+Live testnet results (6 Dec 2026): agent token **1817**, badge `JyP9UMny1EqCxc3Lj65Ta`, status Active, badge verified VALID (`verify-badge.js`). Owner `3F7tyARhs37kghJf8zUYBLbuz5TcZXKdp68CbAm9qbt9ntgY8f`. Card SHA-256 `545766a6a64303e47768181aebea8952297609bc7567f1e8bef99bd85525020a` (pinned on-chain, tx `4f99d2a7461822b5a0548e1e95e9f8808ddb475f67f04508789578b92a14cb3d`).
 
 ## Demo video (≤3 min)
 
@@ -54,9 +54,12 @@ Planned shots (script in BUILD-TRANSCRIPT.md):
 
 ## CCDExplorer link
 
-**[PENDING — real link after testnet registration]**
-
-Planned: the agent's registry entry / a log-entry transaction on the testnet explorer, e.g. `https://testnet.ccdscan.io/contract/12802/0` (token page) and the registration transaction URL. Until registration, the live verification demo resolves a real existing agent (token 1211, badge `JyP9XR6EkrzHnx9g177u9`).
+- Registry contract (testnet): `https://testnet.ccdscan.io/contract/12802/0`
+- Registration tx: `https://testnet.ccdscan.io/transaction/eab2f2a2f70901227e9d526053027711eaa0d187188d175aa0fb713b0ae03c83`
+- CIS-8 bind tx: `https://testnet.ccdscan.io/transaction/f4c5f6eb97d05f8de1e5e439e31ef3a73447b47dcc68eebfd7f8f47cd69837c3`
+- Log entry tx: `https://testnet.ccdscan.io/transaction/e6ff53501b579273edf4f3bca8a6d849e12b117374ff3c7479d14c50c9d0ec33`
+- Payment tx: `https://testnet.ccdscan.io/transaction/029c52735a2e55def96657b477d1e85c8021fb5e5f227cdee417e849824794c1`
+- Card re-pin tx: `https://testnet.ccdscan.io/transaction/4f99d2a7461822b5a0548e1e95e9f8808ddb475f67f04508789578b92a14cb3d`
 
 ## Path to production
 
