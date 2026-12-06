@@ -633,7 +633,7 @@ export class TestnetConcordiumChain {
     const sdk = await import("@concordium/web-sdk");
     const client = await this.client();
     const sender = sdk.AccountAddress.fromBase58(this.account.address);
-    const nonce = await client.getNextAccountNonce(sender);
+    const nonce = (await client.getNextAccountNonce(sender)).nonce;
     const tx = {
       type: sdk.AccountTransactionType.Update,
       header: {
@@ -676,8 +676,17 @@ export class TestnetConcordiumChain {
     });
     const txHash = await this.submitUpdate(built);
     const summary = await this.waitFinalized(txHash);
-    if (summary.type !== "success") {
-      throw new Error(`Register transaction rejected on chain: ${JSON.stringify(summary)}`);
+    // SDK v12 waitForTransactionFinalization returns { blockHash, summary: { type: "accountTransaction", events: [...] } },
+    // not { type: "success" }. A contract update succeeded when the inner
+    // summary carries an "Updated" event and no "Rejected" event.
+    const inner = summary?.summary ?? summary;
+    const events = inner?.events ?? [];
+    const rejected = events.some((e) => e?.tag === "Rejected");
+    const updated = events.some((e) => e?.tag === "Updated");
+    if (summary?.type === "success" ? false : rejected || (!updated && inner?.type !== "accountTransaction")) {
+      throw new Error(
+        `Register transaction rejected on chain: ${JSON.stringify(summary, (k, v) => (typeof v === "bigint" ? v.toString() : v))}`
+      );
     }
     // The register call mints a new token id; find it as the owner's newest agent.
     const owned = await liveAgentsByOwner(this.account.address);
@@ -751,7 +760,7 @@ export class TestnetConcordiumChain {
     const sdk = await import("@concordium/web-sdk");
     const client = await this.client();
     const sender = sdk.AccountAddress.fromBase58(this.account.address);
-    const nonce = await client.getNextAccountNonce(sender);
+    const nonce = (await client.getNextAccountNonce(sender)).nonce;
     const base = {
       header: { sender, nonce, expiry: sdk.TransactionExpiry.futureMinutes(30) },
     };
