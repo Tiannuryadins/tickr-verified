@@ -15,11 +15,11 @@
         "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
         "required": false,
         "params": {
-          "tokenAddress": null,
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UMny1EqCxc3Lj65Ta",
           "owner": {
-            "account": null
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3F7tyARhs37kghJf8zUYBLbuz5TcZXKdp68CbAm9qbt9ntgY8f"
           },
-          "agentWallet": null,
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3F7tyARhs37kghJf8zUYBLbuz5TcZXKdp68CbAm9qbt9ntgY8f",
           "contracts": {
             "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
             "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
@@ -28,7 +28,8 @@
           "verification": {
             "service": "Concordium Agent Registry",
             "mcp": "https://agent-registry-mcp.concordium.com/mcp",
-            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UMny1EqCxc3Lj65Ta"
           }
         }
       }
@@ -69,5 +70,10 @@
   ],
   "active": true,
   "x402Support": false,
-  "registrations": []
+  "registrations": [
+    {
+      "agentId": 1817,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
 }
